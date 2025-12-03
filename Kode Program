@@ -1,0 +1,87 @@
+#include <iostream>
+#include <iomanip>
+#include <string>
+using namespace std;
+
+const int SIZE = 20;
+
+struct studentType {
+    string studentFName;
+    string studentLName;
+    int testScore;
+    char grade;
+};
+
+// a. Function to read data
+void readData(studentType students[], int size) {
+    for (int i = 0; i < size; i++) {
+        cout << "Enter first name, last name, and test score for student "
+             << i + 1 << ": ";
+        cin >> students[i].studentFName >> students[i].studentLName 
+            >> students[i].testScore;
+    }
+}
+
+// b. Function to assign grades based on score
+void assignGrades(studentType students[], int size) {
+    for (int i = 0; i < size; i++) {
+        int score = students[i].testScore;
+        if (score >= 90)
+            students[i].grade = 'A';
+        else if (score >= 80)
+            students[i].grade = 'B';
+        else if (score >= 70)
+            students[i].grade = 'C';
+        else if (score >= 60)
+            students[i].grade = 'D';
+        else
+            students[i].grade = 'F';
+    }
+}
+
+// c. Function to find highest test score
+int findHighestScore(studentType students[], int size) {
+    int highest = students[0].testScore;
+    for (int i = 1; i < size; i++) {
+        if (students[i].testScore > highest)
+            highest = students[i].testScore;
+    }
+    return highest;
+}
+
+// d. Function to print students with highest score
+void printHighestStudents(studentType students[], int size, int highest) {
+    cout << "\n=== Students with Highest Score (" << highest << ") ===\n";
+    for (int i = 0; i < size; i++) {
+        if (students[i].testScore == highest) {
+            cout << students[i].studentLName << ", " 
+                 << students[i].studentFName << endl;
+        }
+    }
+}
+
+// Function to print all students
+void printAll(studentType students[], int size) {
+    cout << "\n=== Full Student Report ===\n";
+    cout << left;
+    for (int i = 0; i < size; i++) {
+        cout << setw(15) << (students[i].studentLName + ",")
+             << setw(12) << students[i].studentFName
+             << setw(6) << students[i].testScore
+             << students[i].grade << endl;
+    }
+}
+
+int main() {
+    studentType students[SIZE];
+
+    readData(students, SIZE);
+    assignGrades(students, SIZE);
+
+    int highest = findHighestScore(students, SIZE);
+
+    printAll(students, SIZE);
+    printHighestStudents(students, SIZE, highest);
+
+    return 0;
+}
